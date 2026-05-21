@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Registro de Estudiantes
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,12 +9,89 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">Registro Estudiantil</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Formulario de Inscripción</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Nombre Completo -->
+        <ion-item>
+          <ion-input 
+            label="Nombre completo"
+            labelPlacement="floating"
+            formControlName="nombreCompleto" 
+            placeholder="Ej: Juan Pérez">
+          </ion-input>
+        </ion-item>
+        <div class="error-message" *ngIf="studentForm.get('nombreCompleto')?.invalid && studentForm.get('nombreCompleto')?.touched">
+          El nombre es obligatorio.
+        </div>
+
+        <!-- Correo Institucional -->
+        <ion-item>
+          <ion-input 
+            label="Correo institucional"
+            labelPlacement="floating"
+            type="email" 
+            formControlName="correoInstitucional" 
+            placeholder="usuario@universidad.edu.ec">
+          </ion-input>
+        </ion-item>
+        <div class="error-message" *ngIf="studentForm.get('correoInstitucional')?.hasError('required') && studentForm.get('correoInstitucional')?.touched">
+          El correo es obligatorio.
+        </div>
+        <div class="error-message" *ngIf="(studentForm.get('correoInstitucional')?.hasError('email') || studentForm.get('correoInstitucional')?.hasError('pattern')) && studentForm.get('correoInstitucional')?.touched">
+          Debe ser un correo válido terminado en @universidad.edu.ec
+        </div>
+
+        <!-- Carrera -->
+        <ion-item>
+          <ion-input 
+            label="Carrera"
+            labelPlacement="floating"
+            formControlName="carrera" 
+            placeholder="Ej: Ingeniería en Sistemas">
+          </ion-input>
+        </ion-item>
+        <div class="error-message" *ngIf="studentForm.get('carrera')?.invalid && studentForm.get('carrera')?.touched">
+          La carrera es obligatoria.
+        </div>
+
+        <!-- Semestre -->
+        <ion-item>
+          <ion-input 
+            label="Semestre"
+            labelPlacement="floating"
+            type="number" 
+            formControlName="semestre" 
+            placeholder="1 al 10">
+          </ion-input>
+        </ion-item>
+        <div class="error-message" *ngIf="studentForm.get('semestre')?.hasError('required') && studentForm.get('semestre')?.touched">
+          El semestre es obligatorio.
+        </div>
+        <div class="error-message" *ngIf="(studentForm.get('semestre')?.hasError('min') || studentForm.get('semestre')?.hasError('max') || studentForm.get('semestre')?.hasError('pattern')) && studentForm.get('semestre')?.touched">
+          El semestre debe ser un número entre 1 y 10.
+        </div>
+
+        <!-- Submit Button -->
+        <div class="ion-padding-top">
+          <ion-button 
+            type="submit" 
+            expand="block" 
+            [disabled]="studentForm.invalid">
+            Registrar
+          </ion-button>
+        </div>
+
+      </form>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
